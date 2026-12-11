@@ -30,7 +30,7 @@ jobs:
     steps:
       - checkout
       - restore_cache:
-          key: venv-314-{{ .Branch }}-{{ checksum "requirements.txt" }}
+          key: venv-314-{{ .Branch }}-{{ checksum "requirements.txt" }}-dep
       - run:
           name: Build and validate
           command: |
@@ -67,7 +67,7 @@ jobs:
             pylint simple_messaging_twilio
             bandit -r .
       - save_cache:
-          key: venv-314-{{ .Branch }}-{{ checksum "/home/circleci/django/sm/simple_messaging_twilio/requirements.txt" }}
+          key: venv-314-{{ .Branch }}-{{ checksum "/home/circleci/django/sm/simple_messaging_twilio/requirements.txt" }}-dep
           paths:
             - "/home/circleci/venv"
       - store_test_results:
