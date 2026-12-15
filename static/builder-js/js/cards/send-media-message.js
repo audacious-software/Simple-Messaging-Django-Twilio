@@ -58,7 +58,7 @@ define(['material', 'cards/node', 'jquery'], function (mdc, Node) {
     viewBody () {
       let body = '<div class="mdc-typography--body1" style="margin: 16px;">'
       body += `<img src="${this.definition.media_url}" style="width: 100%; border: thin solid; black;" />`
-      body += `<div>Sends: <em>${this.definition.message}</em></div>`
+      body += `<div>Sends: <em>${this.definition.message.replace(/\r?\n/g, '<br />')}</em></div>`
       body += '</div>'
       
       return body
