@@ -18,7 +18,7 @@ from twilio.rest import Client
 from django.conf import settings
 from django.core import files
 from django.core.files.base import File
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpRequest
 from django.utils import timezone
 
 from simple_messaging.models import IncomingMessage, IncomingMessageMedia, BlockedSender
@@ -249,6 +249,9 @@ def simple_messaging_media_enabled(outgoing_message): # pylint: disable=unused-a
     return True
 
 def process_incoming_request(request): # pylint: disable=too-many-locals, too-many-branches, too-many-statements
+    if isinstance(request, HttpRequest) is False:
+        return None
+
     if request.POST.get('MessageSid', None) is None:
         return None
 
